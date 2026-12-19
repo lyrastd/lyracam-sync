@@ -1,0 +1,47 @@
+========================================================================
+                     LYRACAM PRO - VERSÃO DESKTOP
+========================================================================
+
+Obrigado por baixar o LyraCam Pro! 
+Este aplicativo permite que você transforme seu smartphone em uma 
+webcam de alta performance diretamente no seu Windows.
+
+------------------------------------------------------------------------
+COMO INSTALAR E USAR:
+------------------------------------------------------------------------
+
+1. EXTRAÇÃO:
+   Extraia todo o conteúdo deste arquivo .zip para uma pasta de sua 
+   preferência (ex: C:\Arquivos de Programas\LyraCam).
+
+2. EXECUÇÃO:
+   Execute o arquivo "LyraCam.exe".
+
+3. CONEXÃO:
+   - Abra o site: https://ais-dev-63aj7chz5ycapjwv6cguei-70068864645.us-east1.run.app
+   - No site, clique em "Abrir Servidor (Viewer)".
+   - No seu celular, acesse o mesmo site e conecte-se à sessão usando 
+     o QR Code ou o código exibido no PC.
+
+4. INTEGRAÇÃO:
+   Uma vez sincronizado, o LyraCam criará uma ponte com o seu Windows,
+   permitindo que a imagem do celular seja usada em aplicativos como:
+   - OBS Studio
+   - Zoom
+   - Google Meet
+   - Microsoft Teams
+
+------------------------------------------------------------------------
+REQUISITOS DO SISTEMA:
+------------------------------------------------------------------------
+- Windows 10 ou 11 (64-bit).
+- WebView2 Runtime instalado (geralmente já vem no Windows).
+- Conexão estável com a internet (para modo Nuvem) ou mesma rede Wi-Fi.
+
+------------------------------------------------------------------------
+SUPORTE E ATUALIZAÇÕES:
+------------------------------------------------------------------------
+Para mais informações, planos Pro e suporte, acesse o nosso site oficial.
+
+© 2026 LyraCam Studio. Todos os direitos reservados.
+========================================================================

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LyraCam Sync</title>
+    <script>
+      // SPA no GitHub Pages (sem rewrite no servidor): rota profunda
+      // (/lyracam-sync/viewer/ABC) cai aqui; redirecionamos para a raiz do
+      // subcaminho preservando a rota na query (?/viewer/ABC), e o script
+      // no index.html restaura a URL original antes do React Router.
+      // pathSegmentsToKeep = 1: mantém o segmento do repositório.
+      var pathSegmentsToKeep = 1;
+      var l = window.location;
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname
+            .split('/')
+            .slice(0, 1 + pathSegmentsToKeep)
+            .join('/') +
+          '/?/' +
+          l.pathname
+            .slice(1)
+            .split('/')
+            .slice(pathSegmentsToKeep)
+            .join('/')
+            .replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
