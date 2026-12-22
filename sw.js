@@ -97,8 +97,8 @@ self.addEventListener('push', function(event) {
   const title = data.title || 'LyraCam Alerta';
   const options = {
     body: data.body || 'Movimento detectado!',
-    icon: self.registration.scope + 'favicon.ico',
-    badge: self.registration.scope + 'favicon.ico',
+    icon: self.registration.scope + 'icons/icon-192.png',
+    badge: self.registration.scope + 'icons/icon-192.png',
     data: {
       url: data.url || self.registration.scope
     }

@@ -2,9 +2,20 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>LyraCam Sync — transforme qualquer celular em câmera</title>
     <meta name="description" content="Transforme seu dispositivo em uma webcam de alta qualidade com sincronização em tempo real." />
+    <!-- Instalável como app no celular (standalone, sem barra do navegador).
+         Caminhos relativos ao base: funcionam no GitHub Pages e no WebView2. -->
+    <link rel="manifest" href="/lyracam-sync/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/lyracam-sync/icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/lyracam-sync/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/lyracam-sync/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="LyraCam" />
     <script>
       // SPA no GitHub Pages (sem rewrite): public/404.html redireciona a
       // rota profunda para /lyracam-sync/?/<rota>; aqui restauramos a URL
@@ -27,8 +38,8 @@
         }
       })(window.location);
     </script>
-    <script type="module" crossorigin src="/lyracam-sync/assets/index-C9PyxlGM.js"></script>
-    <link rel="stylesheet" crossorigin href="/lyracam-sync/assets/index-BFVj1gr5.css">
+    <script type="module" crossorigin src="/lyracam-sync/assets/index-Be4VchV4.js"></script>
+    <link rel="stylesheet" crossorigin href="/lyracam-sync/assets/index-C4lleRsE.css">
   </head>
   <body>
     <div id="root"></div>
