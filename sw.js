@@ -9,7 +9,7 @@
 // - install/activate: assume o controle imediatamente e apaga caches
 //   de versões anteriores deste worker.
 
-const CACHE_NAME = 'lyracam-v2';
+const CACHE_NAME = 'lyracam-v3';
 
 self.addEventListener('install', function (event) {
   event.waitUntil(self.skipWaiting());
@@ -92,26 +92,73 @@ self.addEventListener('fetch', function (event) {
   );
 });
 
-self.addEventListener('push', function(event) {
-  const data = event.data.json();
-  const title = data.title || 'LyraCam Alerta';
+// Notificação push (2026-12-22): o backend envia título, corpo e a
+// tela de destino da notificação do app. A tag por notificação evita
+// duplicar o mesmo aviso na bandeja; o painel do sino continua sendo
+// a lista completa. Mostrar sempre é exigência do Web Push
+// (userVisibleOnly): pular a exibição com o app aberto faz o Chrome
+// mostrar aviso genérico e pode revogar a permissão.
+self.addEventListener('push', function (event) {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { body: event.data ? event.data.text() : '' };
+  }
+  const title = data.title || 'LyraCam Sync';
   const options = {
-    body: data.body || 'Movimento detectado!',
+    body: data.body || 'Você tem uma nova notificação.',
     icon: self.registration.scope + 'icons/icon-192.png',
     badge: self.registration.scope + 'icons/icon-192.png',
+    tag: data.tag || 'lyracam-notificacao',
+    renotify: false,
     data: {
-      url: data.url || self.registration.scope
-    }
+      url: data.url || self.registration.scope,
+    },
   };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
 
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  const target = new URL(
+    (event.notification.data && event.notification.data.url) || self.registration.scope,
+    self.location.origin
+  ).href;
   event.waitUntil(
-    self.registration.showNotification(title, options)
+    clients
+      .matchAll({ type: 'window', includeUncontrolled: true })
+      .then(function (windowClients) {
+        for (const client of windowClients) {
+          if ('focus' in client) {
+            if ('navigate' in client && client.url !== target) {
+              return client.navigate(target).then(function (c) {
+                return c && c.focus();
+              }).catch(function () {
+                return client.focus();
+              });
+            }
+            return client.focus();
+          }
+        }
+        return clients.openWindow(target);
+      })
   );
 });
 
-self.addEventListener('notificationclick', function(event) {
-  event.notification.close();
+// Assinatura renovada pelo navegador: reassina com a mesma chave; o
+// registro no backend é refeito na próxima abertura do aplicativo
+// (syncPushSubscription), porque aqui não há token do usuário.
+self.addEventListener('pushsubscriptionchange', function (event) {
+  const key =
+    event.oldSubscription &&
+    event.oldSubscription.options &&
+    event.oldSubscription.options.applicationServerKey;
+  if (!key) return;
   event.waitUntil(
-    clients.openWindow(event.notification.data.url)
+    self.registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: key,
+    }).catch(function () {})
   );
 });
