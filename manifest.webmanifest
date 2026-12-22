@@ -29,10 +29,10 @@
     }
   ],
   "lang": "pt-BR",
-  "name": "LyraCam Sync",
+  "name": "LyraSync",
   "orientation": "portrait",
   "scope": ".",
-  "short_name": "LyraCam",
+  "short_name": "LyraSync",
   "start_url": ".",
   "theme_color": "#09090b"
 }

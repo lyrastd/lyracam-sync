@@ -1,4 +1,4 @@
-// Service worker do LyraCam Sync.
+// Service worker do LyraSync.
 //
 // Estratégia de cache pensada para nunca segurar versão velha:
 // - Navegação (HTML): rede primeiro, sem cache HTTP; o cache local é
@@ -105,7 +105,7 @@ self.addEventListener('push', function (event) {
   } catch (e) {
     data = { body: event.data ? event.data.text() : '' };
   }
-  const title = data.title || 'LyraCam Sync';
+  const title = data.title || 'LyraSync';
   const options = {
     body: data.body || 'Você tem uma nova notificação.',
     icon: self.registration.scope + 'icons/icon-192.png',
